@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/x-icon" href="social.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insta</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #fafafa; }
+        .screen { display: none; }
+        .active-screen { display: block; }
+        
+        #login-screen { text-align: center; padding-top: 100px; }
+        .login-card { background: rgb(33, 174, 209); border: 1px solid #25b4be; padding: 30px; display: inline-block; width: 300px; }
+        
+        .header { display: flex; justify-content: space-between; align-items: center; background: rgb(33, 174, 209); padding: 10px 20px; border-bottom: 1px solid #dbdbdb; position: sticky; top: 0; z-index: 10; }
+        .page { display: none; padding: 10px; max-width: 500px; margin: 0 auto; padding-bottom: 70px; }
+        .active-page { display: block; }
+        
+        .post-img { width: 100%; border-radius: 3px; margin-bottom: 10px; display: block; }
+        .post-card { background: rgb(33, 174, 209); border: 1px solid #25b4be; margin-bottom: 20px; padding: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+        .grid img { width: 100%; height: 100px; object-fit: cover; }
+
+        nav { display: flex; justify-content: space-around; background: rgb(33, 174, 209); padding: 15px; position: fixed; bottom: 0; width: 100%; border-top: 1px solid #dbdbdb; }
+        input { width: 90%; margin: 5px 0; padding: 10px; border: 1px solid rgb(33, 174, 209); border-radius: 5px; }
+        button { cursor: pointer; padding: 8px 15px; border: none; background: #1fd1b3; color: white; border-radius: 5px; font-weight: bold; }
+        .btn-nav { background: none; color: black; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <center>
+        <img src="social.png" width="100px" alt=""> 
+    </center>
+    <div id="login-screen" class="screen active-screen">
+        <div class="login-card">
+            <h1>Insta</h1>
+            <input type="text" id="user" placeholder="Phone, username or email"><br>
+            <input type="password" id="pass" placeholder="Password"><br>
+            <button onclick="login()" style="width: 100%; margin-top: 10px;">Iniciar sesión</button>
+        </div>
+    </div>
+
+    <div id="app-screen" class="screen">
+        <div class="header">
+            <button onclick="goBack()" style="background: #cc0404; color: rgb(224, 217, 217);"> < Retroceso</button>
+            <h3 style="margin: 0;">Insta</h3>
+            <button onclick="showPage('home')" style="background: #cc0404; color: rgb(224, 217, 217);">Inicio</button>
+        </div>
+
+        <div id="home" class="page active-page">
+            <div class="post-card">
+                <strong>@Jelty</strong>
+                <img src="paisa.jpg" class="post-img" width="80px" alt="Paisaje">
+            </div>
+            <div class="post-card">
+                <strong>@SoyPan</strong>
+                <img src="tamalin.jpg" class="post-img" width="80px" alt="Comida">
+            </div>
+        </div>
+
+        <div id="search" class="page">
+            <input type="text" placeholder="Buscar contenido">
+            <div class="grid" style="margin-top: 15px;">
+                <img src="twd.jpg">
+                <img src="cantante.jpg">
+                <img src="clasico.jpg">
+            </div>
+        </div>
+
+        <div id="reels" class="page">
+            <div class="post-card" style="background: #000; color: white;">
+                <video src="reel.mp4" style="width:100%; height: 290px;  object-fit: cover; display: block;" controls></video>
+                <p>▶Reel de video - @SoyPan</p>
+            </div>
+        </div>
+
+        <div id="profile" class="page">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="back.jpg" style="width: 80px; height: 80px; border-radius: 50%;">
+                <h4>Tu Perfil</h4>
+            </div>
+            <div class="grid">
+                <img src="spider.jpg">
+                <img src="super.jpg">
+                <img src="mar.jpg">
+            </div>
+        </div>
+
+        <nav>
+            <button class="btn-nav" onclick="showPage('home')">Home<img src="home.jpg" width="50px"></button>
+            <button class="btn-nav" onclick="showPage('search')">Search<img src="search.jpg" width="50px"></button>
+            <button class="btn-nav" onclick="showPage('reels')">Reels<img src="reel.jpg" width="50px"></button>
+            <button class="btn-nav" onclick="showPage('profile')">Profile<img src="profile.jpg" width="50px"></button>
+        </nav>
+    </div>
+
+    <script>
+        function login() {
+            const user = document.getElementById('user').value;
+            if(user.trim() !== "") {
+                document.getElementById('login-screen').classList.remove('active-screen');
+                document.getElementById('app-screen').classList.add('active-screen');
+            } else {
+                alert("Por favor ingresa un nombre de usuario.");
+            }
+        }
+
+        function goBack() {
+            document.getElementById('app-screen').classList.remove('active-screen');
+            document.getElementById('login-screen').classList.add('active-screen');
+        }
+
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+        }
+    </script>
+</body>
+</html>
